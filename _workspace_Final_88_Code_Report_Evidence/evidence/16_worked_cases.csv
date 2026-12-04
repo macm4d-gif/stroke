@@ -1,0 +1,4 @@
+Case,Age,Hypertension,Heart Disease,Glucose,BMI,Actual,Probability,Decision @0.50,Decision @selected,Top Feature 1,Top Feature 2,Top Feature 3
+True Positive,70.0,1,0,242.52,45.5,1,0.992,1,1,num__age (+0.2455),num__avg_glucose_level (+0.1813),num__hypertension (+0.1190)
+False Negative,71.0,0,0,195.71,34.1,1,0.3194,0,0,num__age (+0.1593),num__avg_glucose_level (+0.0605),cat__work_type_Self-employed (-0.0343)
+True Negative,53.0,1,0,151.56,28.5,0,0.1738,0,0,num__hypertension (+0.0644),num__avg_glucose_level (-0.0478),num__bmi (+0.0334)

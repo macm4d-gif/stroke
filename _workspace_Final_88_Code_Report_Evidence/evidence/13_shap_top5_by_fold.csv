@@ -1,0 +1,9 @@
+Feature,Folds in Top 5
+num__age,5
+num__bmi,5
+num__avg_glucose_level,5
+cat__work_type_Private,5
+cat__smoking_status_formerly smoked,2
+cat__ever_married_Yes,1
+num__hypertension,1
+cat__work_type_Self-employed,1

@@ -1,0 +1,22 @@
+Feature,Mean_Absolute_SHAP
+num__age,0.06692093026402444
+num__bmi,0.020109261866101746
+num__avg_glucose_level,0.014724701330275229
+cat__work_type_Private,0.010799951774123639
+cat__Residence_type_Urban,0.007176396358414206
+cat__smoking_status_never smoked,0.0071143969611940335
+cat__ever_married_Yes,0.0069329394889575
+cat__smoking_status_formerly smoked,0.0064711632309420244
+cat__gender_Female,0.006294692152070751
+cat__work_type_Self-employed,0.005730858452283494
+cat__gender_Male,0.005243324205319303
+cat__ever_married_No,0.005215141061805349
+cat__work_type_Govt_job,0.005069905645227901
+cat__Residence_type_Rural,0.0049849058344459286
+num__hypertension,0.004569595698511008
+cat__smoking_status_smokes,0.0044276065605705255
+cat__smoking_status_Unknown,0.003592691246776998
+num__heart_disease,0.0033512792441498
+cat__work_type_children,0.0017673577185929178
+cat__work_type_Never_worked,2.1098493197484912e-06
+cat__gender_Other,0.0

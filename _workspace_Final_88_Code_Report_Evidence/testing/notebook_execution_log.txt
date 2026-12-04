@@ -1,0 +1,913 @@
+
+===== CELL 0 OK =====
+All required packages are available.
+
+
+===== CELL 1 OK =====
+All libraries imported successfully.
+
+
+===== CELL 2 OK =====
+Dataset loaded from: extracted/Clinical Stroke Risk Prediction Dataset.csv
+Dataset shape: (22420, 13)
+
+
+===== CELL 3 OK =====
+   Unnamed: 0     id  gender  ...   bmi   smoking_status  stroke
+0           0  90001  Female  ...  33.2     never smoked       0
+1           1  90002    Male  ...  22.3          Unknown       0
+2           2  90003    Male  ...  18.1          Unknown       0
+3           3  90004  Female  ...  28.2     never smoked       0
+4           4  90005  Female  ...  29.7     never smoked       0
+5           5  90006    Male  ...   NaN          Unknown       0
+6           6  90007    Male  ...  29.0           smokes       0
+7           7  90008    Male  ...  25.4          Unknown       0
+8           8  90009  Female  ...  26.5          Unknown       0
+9           9  90010  Female  ...  22.7  formerly smoked       0
+
+[10 rows x 13 columns]
+
+
+===== CELL 4 OK =====
+
+Dataset Information:
+<class 'pandas.DataFrame'>
+RangeIndex: 22420 entries, 0 to 22419
+Data columns (total 13 columns):
+ #   Column             Non-Null Count  Dtype  
+---  ------             --------------  -----  
+ 0   Unnamed: 0         22420 non-null  int64  
+ 1   id                 22420 non-null  int64  
+ 2   gender             22420 non-null  str    
+ 3   age                22420 non-null  float64
+ 4   hypertension       22420 non-null  int64  
+ 5   heart_disease      22420 non-null  int64  
+ 6   ever_married       22420 non-null  str    
+ 7   work_type          22420 non-null  str    
+ 8   Residence_type     22420 non-null  str    
+ 9   avg_glucose_level  22420 non-null  float64
+ 10  bmi                21561 non-null  float64
+ 11  smoking_status     22420 non-null  str    
+ 12  stroke             22420 non-null  int64  
+dtypes: float64(3), int64(5), str(5)
+memory usage: 2.2 MB
+
+
+===== CELL 5 OK =====
+
+Dataset Dimensions:
+Rows: 22420
+Columns: 13
+
+
+===== CELL 6 OK =====
+
+Column Names:
+['Unnamed: 0', 'id', 'gender', 'age', 'hypertension', 'heart_disease', 'ever_married', 'work_type', 'Residence_type', 'avg_glucose_level', 'bmi', 'smoking_status', 'stroke']
+
+
+===== CELL 7 OK =====
+
+Statistical Summary of Numerical Variables:
+                     count           mean  ...        75%        max
+Unnamed: 0         22420.0   11209.500000  ...   16814.25   22419.00
+id                 22420.0  101210.500000  ...  106815.25  112420.00
+age                22420.0      43.073229  ...      61.00      82.00
+hypertension       22420.0       0.096387  ...       0.00       1.00
+heart_disease      22420.0       0.052676  ...       0.00       1.00
+avg_glucose_level  22420.0     105.927644  ...     113.85     271.74
+bmi                21561.0      28.861556  ...      33.10      97.60
+stroke             22420.0       0.044425  ...       0.00       1.00
+
+[8 rows x 8 columns]
+
+
+===== CELL 8 OK =====
+Duplicate rows: 0
+
+
+===== CELL 9 OK =====
+
+Missing values:
+bmi                  859
+id                     0
+gender                 0
+age                    0
+Unnamed: 0             0
+hypertension           0
+heart_disease          0
+work_type              0
+ever_married           0
+Residence_type         0
+avg_glucose_level      0
+smoking_status         0
+stroke                 0
+dtype: int64
+
+
+===== CELL 10 OK =====
+Columns with missing values (before any imputation):
+     Missing Values
+bmi             859
+
+bmi missing: 859 rows (3.83% of the dataset)
+Rows are retained; imputation is deferred to the fitted pipeline.
+
+Missing values after the audit (dataset unchanged):
+bmi                  859
+id                     0
+gender                 0
+age                    0
+Unnamed: 0             0
+hypertension           0
+heart_disease          0
+work_type              0
+ever_married           0
+Residence_type         0
+avg_glucose_level      0
+smoking_status         0
+stroke                 0
+dtype: int64
+
+
+===== CELL 11 OK =====
+
+Unique values per column:
+Unnamed: 0           22420
+id                   22420
+gender                   3
+age                    104
+hypertension             2
+heart_disease            2
+ever_married             2
+work_type                5
+Residence_type           2
+avg_glucose_level     3979
+bmi                    418
+smoking_status           4
+stroke                   2
+dtype: int64
+
+
+===== CELL 12 OK =====
+
+Target values:
+stroke
+0    21424
+1      996
+Name: count, dtype: int64
+
+Target proportions:
+stroke
+0    95.56
+1     4.44
+Name: proportion, dtype: float64
+
+Unique target classes: [0 1]
+
+
+===== CELL 13 OK =====
+Class imbalance ratio:
+Non-stroke to stroke ratio: 21.51:1
+
+
+===== CELL 14 OK =====
+
+
+===== CELL 15 OK =====
+
+
+===== CELL 16 OK =====
+
+
+===== CELL 17 OK =====
+
+
+===== CELL 18 OK =====
+
+
+===== CELL 19 OK =====
+Dropped identifier columns: ['Unnamed: 0', 'id']
+Features shape: (22420, 10)
+Target shape: (22420,)
+
+Feature columns:
+['gender', 'age', 'hypertension', 'heart_disease', 'ever_married', 'work_type', 'Residence_type', 'avg_glucose_level', 'bmi', 'smoking_status']
+
+Target distribution:
+stroke
+0    21424
+1      996
+Name: count, dtype: int64
+
+
+===== CELL 20 OK =====
+Numerical features: ['age', 'hypertension', 'heart_disease', 'avg_glucose_level', 'bmi']
+Categorical features: ['gender', 'ever_married', 'work_type', 'Residence_type', 'smoking_status']
+
+
+===== CELL 21 OK =====
+Training set size: (17936, 10)
+Testing set size: (4484, 10)
+
+Training target distribution:
+stroke
+0    95.56
+1     4.44
+Name: proportion, dtype: float64
+
+Testing target distribution:
+stroke
+0    95.56
+1     4.44
+Name: proportion, dtype: float64
+
+
+===== CELL 22 OK =====
+Preprocessing pipeline created.
+
+
+===== CELL 23 OK =====
+Original training distribution:
+Counter({0: 17139, 1: 797})
+
+Original training size: 17936
+
+SMOTE-balanced training distribution:
+Counter({0: 17139, 1: 17139})
+
+Balanced training size: 34278
+
+Original training class quantities:
+           Number of Samples
+stroke                      
+No Stroke              17139
+Stroke                   797
+
+SMOTE-balanced class quantities:
+           Number of Samples
+stroke                      
+No Stroke              17139
+Stroke                 17139
+
+Original training percentages:
+           Percentage (%)
+stroke                   
+No Stroke       95.556423
+Stroke           4.443577
+
+SMOTE-balanced training percentages:
+           Percentage (%)
+stroke                   
+No Stroke            50.0
+Stroke               50.0
+
+
+===== CELL 24 OK =====
+   Numerical Feature  Median Imputation Value
+0                age                    45.00
+1       hypertension                     0.00
+2      heart_disease                     0.00
+3  avg_glucose_level                    91.85
+4                bmi                    28.00
+
+
+===== CELL 25 OK =====
+
+
+===== CELL 26 OK =====
+
+
+===== CELL 27 OK =====
+Logistic Regression model defined.
+
+
+===== CELL 28 OK =====
+Logistic Regression training completed.
+
+
+===== CELL 29 OK =====
+
+LOGISTIC REGRESSION RESULTS
+Accuracy: 0.7587
+Precision: 0.1318
+Recall: 0.7940
+F1-Score: 0.2260
+ROC-AUC: 0.8499
+PR-AUC: 0.1684
+
+Classification Report:
+              precision    recall  f1-score   support
+
+   No Stroke       0.99      0.76      0.86      4285
+      Stroke       0.13      0.79      0.23       199
+
+    accuracy                           0.76      4484
+   macro avg       0.56      0.78      0.54      4484
+weighted avg       0.95      0.76      0.83      4484
+
+
+
+===== CELL 30 OK =====
+
+
+===== CELL 31 OK =====
+
+
+===== CELL 32 OK =====
+Random Forest model defined.
+
+
+===== CELL 33 OK =====
+Random Forest training completed.
+
+
+===== CELL 34 OK =====
+RANDOM FOREST RESULTS
+Accuracy: 0.9980
+Precision: 0.9847
+Recall: 0.9698
+F1-Score: 0.9772
+ROC-AUC: 0.9999
+PR-AUC: 0.9989
+
+Classification Report:
+              precision    recall  f1-score   support
+
+   No Stroke       1.00      1.00      1.00      4285
+      Stroke       0.98      0.97      0.98       199
+
+    accuracy                           1.00      4484
+   macro avg       0.99      0.98      0.99      4484
+weighted avg       1.00      1.00      1.00      4484
+
+
+
+===== CELL 35 OK =====
+
+
+===== CELL 36 OK =====
+
+
+===== CELL 37 OK =====
+Baseline strategy: stratified
+Training class prior: [0.95556423 0.04443577]
+
+
+===== CELL 38 OK =====
+STRATIFIED BASELINE RESULTS
+Accuracy: 0.9128
+Precision: 0.0294
+Recall: 0.0302
+F1-Score: 0.0298
+ROC-AUC: 0.4920
+PR-AUC: 0.0439
+
+Classification Report:
+              precision    recall  f1-score   support
+
+   No Stroke       0.95      0.95      0.95      4285
+      Stroke       0.03      0.03      0.03       199
+
+    accuracy                           0.91      4484
+   macro avg       0.49      0.49      0.49      4484
+weighted avg       0.91      0.91      0.91      4484
+
+
+
+===== CELL 39 OK =====
+Repeated Stratified 5-Fold CV
+Number of repeats: 3
+Total validation folds: 15
+
+
+===== CELL 40 OK =====
+LOGISTIC REGRESSION CV RESULTS
+RECALL: 0.7967 ± 0.0224
+PRECISION: 0.1266 ± 0.0047
+F1: 0.2185 ± 0.0076
+ROC_AUC: 0.8432 ± 0.0123
+PR_AUC: 0.1897 ± 0.0117
+ACCURACY: 0.7466 ± 0.0069
+
+
+===== CELL 41 OK =====
+RANDOM FOREST CV RESULTS
+RECALL: 0.8917 ± 0.0341
+PRECISION: 0.9518 ± 0.0445
+F1: 0.9199 ± 0.0294
+ROC_AUC: 0.9966 ± 0.0025
+PR_AUC: 0.9739 ± 0.0127
+ACCURACY: 0.9931 ± 0.0026
+
+
+===== CELL 42 OK =====
+                            count      mean  ...       75%       max
+Logistic Regression Recall   15.0  0.796703  ...  0.812500  0.843750
+Random Forest Recall         15.0  0.891695  ...  0.911950  0.931250
+Logistic Regression PR-AUC   15.0  0.189691  ...  0.192956  0.222631
+Random Forest PR-AUC         15.0  0.973943  ...  0.981960  0.994681
+
+[4 rows x 8 columns]
+
+
+===== CELL 43 OK =====
+
+
+===== CELL 44 OK =====
+                     Accuracy  Precision  Recall  F1-Score  ROC-AUC  PR-AUC
+Model                                                                      
+Stratified Baseline    0.9128     0.0294  0.0302    0.0298   0.4920  0.0439
+Logistic Regression    0.7587     0.1318  0.7940    0.2260   0.8499  0.1684
+Random Forest          0.9980     0.9847  0.9698    0.9772   0.9999  0.9989
+
+Note: every figure above uses the default 0.50 decision threshold.
+Threshold sensitivity is examined later in the threshold analysis section.
+
+
+===== CELL 45 OK =====
+
+
+===== CELL 46 OK =====
+                 Model  Mean Recall  ...  Std PR-AUC  Std Accuracy
+0  Logistic Regression     0.796703  ...    0.011700      0.006870
+1        Random Forest     0.891695  ...    0.012711      0.002598
+
+[2 rows x 13 columns]
+
+Selected model: Random Forest
+Selection criterion: Highest mean recall across repeated CV
+
+
+===== CELL 47 OK =====
+
+Logistic Regression
+==================================================
+True Negatives: 3244
+False Positives: 1041
+False Negatives: 41
+True Positives: 158
+False Negative Rate: 0.2060
+
+Random Forest
+==================================================
+True Negatives: 4282
+False Positives: 3
+False Negatives: 6
+True Positives: 193
+False Negative Rate: 0.0302
+                 Model  False Negatives  False Negative Rate  True Positives
+0  Logistic Regression               41             0.206030             158
+1        Random Forest                6             0.030151             193
+
+
+===== CELL 48 OK =====
+
+
+===== CELL 49 OK =====
+           Feature            Group  ...  False Positives Interpretable
+0           gender           Female  ...                0           Yes
+1           gender             Male  ...                3           Yes
+2        age_group            40-59  ...                0           Yes
+3        age_group            18-39  ...                0           Yes
+4        age_group             0-17  ...                0  Small sample
+5        age_group              60+  ...                3           Yes
+6     hypertension                1  ...                0           Yes
+7     hypertension                0  ...                3           Yes
+8    heart_disease                0  ...                3           Yes
+9    heart_disease                1  ...                0           Yes
+10       work_type          Private  ...                3           Yes
+11       work_type         children  ...                0  Small sample
+12       work_type         Govt_job  ...                0           Yes
+13       work_type    Self-employed  ...                0           Yes
+14  Residence_type            Urban  ...                0           Yes
+15  Residence_type            Rural  ...                3           Yes
+16  smoking_status          Unknown  ...                0           Yes
+17  smoking_status     never smoked  ...                0           Yes
+18  smoking_status           smokes  ...                0           Yes
+19  smoking_status  formerly smoked  ...                3           Yes
+
+[20 rows x 10 columns]
+
+Groups with fewer than 5 positive cases are marked 'Small sample'.
+Their recall is reported for completeness but should not be interpreted.
+
+Recall spread across interpretable subgroups:
+  minimum 0.8750
+  maximum 1.0000
+  range   0.1250
+
+
+===== CELL 50 OK =====
+
+
+===== CELL 51 OK =====
+Selected model for SHAP: Random Forest
+Number of transformed features: 21
+Transformed training data: (17936, 21)
+
+
+===== CELL 52 OK =====
+SHAP background size: 100
+SHAP explanation sample size: 200
+
+
+===== CELL 53 OK =====
+TreeExplainer created for Random Forest.
+
+
+===== CELL 54 OK =====
+SHAP values shape: (200, 21)
+
+
+===== CELL 55 OK =====
+                                Feature  Mean_Absolute_SHAP
+0                              num__age            0.066921
+4                              num__bmi            0.020109
+3                num__avg_glucose_level            0.014725
+12               cat__work_type_Private            0.010800
+16            cat__Residence_type_Urban            0.007176
+19     cat__smoking_status_never smoked            0.007114
+9                 cat__ever_married_Yes            0.006933
+18  cat__smoking_status_formerly smoked            0.006471
+5                    cat__gender_Female            0.006295
+13         cat__work_type_Self-employed            0.005731
+6                      cat__gender_Male            0.005243
+8                  cat__ever_married_No            0.005215
+10              cat__work_type_Govt_job            0.005070
+15            cat__Residence_type_Rural            0.004985
+1                     num__hypertension            0.004570
+20           cat__smoking_status_smokes            0.004428
+17          cat__smoking_status_Unknown            0.003593
+2                    num__heart_disease            0.003351
+14              cat__work_type_children            0.001767
+11          cat__work_type_Never_worked            0.000002
+
+
+===== CELL 56 OK =====
+
+
+===== CELL 57 OK =====
+
+
+===== CELL 58 OK =====
+Explaining record at position 169 of the explanation sample
+Base value (positive class): 0.033664430460191075
+Base value + sum of SHAP values = 0.9956885179609424
+Model probability for this patient = 0.9956551450466565
+Reconstruction error = 3.337291428584521e-05
+
+Largest contributions for this patient:
+                                Feature  Patient Value  SHAP Contribution
+0                              num__age         1.0980             0.2584
+3                num__avg_glucose_level         2.5907             0.1284
+4                              num__bmi         0.3941             0.1107
+2                    num__heart_disease         4.2028             0.1053
+12               cat__work_type_Private         1.0000             0.0585
+16            cat__Residence_type_Urban         1.0000             0.0541
+15            cat__Residence_type_Rural         0.0000             0.0376
+18  cat__smoking_status_formerly smoked         1.0000             0.0348
+
+
+===== CELL 59 OK =====
+Out-of-fold predictions: 17936
+Training samples: 17936
+    Threshold  Recall  Precision      F1
+0        0.10  0.9925     0.2894  0.4482
+1        0.15  0.9862     0.4251  0.5941
+2        0.20  0.9837     0.5502  0.7057
+3        0.25  0.9812     0.6533  0.7844
+4        0.30  0.9749     0.7478  0.8464
+5        0.35  0.9649     0.8377  0.8968
+6        0.40  0.9460     0.8727  0.9079
+7        0.45  0.9210     0.9164  0.9186
+8        0.50  0.8971     0.9322  0.9143
+9        0.55  0.8758     0.9575  0.9148
+10       0.60  0.8582     0.9799  0.9151
+11       0.65  0.8331     0.9852  0.9028
+12       0.70  0.8193     0.9924  0.8976
+13       0.75  0.7980     0.9953  0.8858
+14       0.80  0.7641     0.9984  0.8657
+15       0.85  0.7403     1.0000  0.8508
+16       0.90  0.7064     1.0000  0.8279
+
+Source: out-of-fold probabilities on the training set (test set untouched).
+
+
+===== CELL 60 OK =====
+
+
+===== CELL 61 OK =====
+Calculating Logistic Regression SHAP values...
+Calculating Random Forest SHAP values...
+
+GLOBAL SHAP FEATURE IMPORTANCE COMPARISON
+                                Feature  ...  Average Importance
+0                              num__age  ...             0.16838
+14              cat__work_type_children  ...             0.01722
+19     cat__smoking_status_never smoked  ...             0.01566
+3                num__avg_glucose_level  ...             0.01544
+15            cat__Residence_type_Rural  ...             0.01467
+13         cat__work_type_Self-employed  ...             0.01327
+4                              num__bmi  ...             0.01324
+10              cat__work_type_Govt_job  ...             0.01123
+9                 cat__ever_married_Yes  ...             0.01009
+6                      cat__gender_Male  ...             0.00983
+12               cat__work_type_Private  ...             0.00849
+8                  cat__ever_married_No  ...             0.00847
+1                     num__hypertension  ...             0.00838
+16            cat__Residence_type_Urban  ...             0.00800
+5                    cat__gender_Female  ...             0.00640
+17          cat__smoking_status_Unknown  ...             0.00582
+20           cat__smoking_status_smokes  ...             0.00459
+18  cat__smoking_status_formerly smoked  ...             0.00435
+2                    num__heart_disease  ...             0.00328
+11          cat__work_type_Never_worked  ...             0.00015
+7                     cat__gender_Other  ...             0.00000
+
+[21 rows x 4 columns]
+
+TOP 10 LOGISTIC REGRESSION FEATURES
+                             Feature  Logistic Regression
+0                           num__age              0.26797
+14           cat__work_type_children              0.03227
+19  cat__smoking_status_never smoked              0.02312
+15         cat__Residence_type_Rural              0.02192
+13      cat__work_type_Self-employed              0.01875
+10           cat__work_type_Govt_job              0.01703
+3             num__avg_glucose_level              0.01539
+6                   cat__gender_Male              0.01355
+9              cat__ever_married_Yes              0.01270
+1                  num__hypertension              0.01140
+
+TOP 10 RANDOM FOREST FEATURES
+                             Feature  Random Forest
+0                           num__age        0.06879
+4                           num__bmi        0.02220
+3             num__avg_glucose_level        0.01549
+12            cat__work_type_Private        0.01129
+5                 cat__gender_Female        0.00885
+16         cat__Residence_type_Urban        0.00821
+19  cat__smoking_status_never smoked        0.00819
+13      cat__work_type_Self-employed        0.00779
+9              cat__ever_married_Yes        0.00747
+15         cat__Residence_type_Rural        0.00741
+
+SHAP COMPARISON COMPLETED SUCCESSFULLY.
+
+
+===== CELL 62 OK =====
+
+Threshold Selection Results
+Selected threshold: 0.69
+Selection method: training-only out-of-fold predictions
+Selection rule: highest precision subject to out-of-fold recall >= target
+Target recall: 0.8
+    Threshold  Recall  Precision      F1
+59       0.69  0.8269     0.9925  0.9021
+
+Test-set performance at each decision rule:
+   Decision Rule  Threshold  ...  False Negatives  False Positives
+0   Default 0.50       0.50  ...                6                3
+1  Selected 0.69       0.69  ...                9                0
+
+[2 rows x 7 columns]
+
+
+===== CELL 63 OK =====
+Calibration summary
+==================================================
+Brier score          : 0.003088
+Reference (prevalence): 0.042410
+Brier skill score    : 0.927199
+Mean predicted risk  : 0.064325
+Observed prevalence  : 0.044380
+   Mean predicted probability  Observed positive fraction
+0                      0.0000                      0.0000
+1                      0.0001                      0.0000
+2                      0.0004                      0.0000
+3                      0.0016                      0.0000
+4                      0.0041                      0.0000
+5                      0.0091                      0.0000
+6                      0.0176                      0.0000
+7                      0.0329                      0.0000
+8                      0.0655                      0.0000
+9                      0.5115                      0.4432
+
+Interpretation: points below the diagonal indicate over-confidence,
+points above the diagonal indicate under-confidence.
+
+
+===== CELL 64 OK =====
+             Feature  Mean Recall Drop      Std
+1                age           0.76935  0.02873
+9     smoking_status           0.59397  0.03752
+7  avg_glucose_level           0.49347  0.01185
+8                bmi           0.45327  0.02704
+5          work_type           0.41106  0.02106
+6     Residence_type           0.35528  0.02144
+4       ever_married           0.34573  0.03852
+0             gender           0.32362  0.01059
+2       hypertension           0.17035  0.00854
+3      heart_disease           0.14322  0.00463
+
+SHAP importance aggregated back to input variables:
+            Variable  Mean_Absolute_SHAP
+1                age             0.06692
+9          work_type             0.02337
+8     smoking_status             0.02161
+3                bmi             0.02011
+2  avg_glucose_level             0.01472
+0     Residence_type             0.01216
+4       ever_married             0.01215
+5             gender             0.01154
+7       hypertension             0.00457
+6      heart_disease             0.00335
+
+Top 5 variables by mean absolute SHAP : ['age', 'work_type', 'smoking_status', 'bmi', 'avg_glucose_level']
+Top 5 variables by permutation recall : ['age', 'smoking_status', 'avg_glucose_level', 'bmi', 'work_type']
+Overlap: 5 of 5
+
+
+===== CELL 65 OK =====
+Fold 1 top 5: ['num__age', 'num__bmi', 'num__avg_glucose_level', 'cat__work_type_Private', 'cat__smoking_status_formerly smoked']
+Fold 2 top 5: ['num__age', 'num__bmi', 'num__avg_glucose_level', 'cat__work_type_Private', 'cat__smoking_status_formerly smoked']
+Fold 3 top 5: ['num__age', 'num__bmi', 'num__avg_glucose_level', 'cat__work_type_Private', 'cat__ever_married_Yes']
+Fold 4 top 5: ['num__age', 'num__bmi', 'num__avg_glucose_level', 'num__hypertension', 'cat__work_type_Private']
+Fold 5 top 5: ['num__age', 'num__bmi', 'num__avg_glucose_level', 'cat__work_type_Private', 'cat__work_type_Self-employed']
+
+Rank correlation between folds:
+   Fold A  Fold B  Spearman rho
+0  Fold 1  Fold 2        0.8061
+1  Fold 1  Fold 3        0.8737
+2  Fold 1  Fold 4        0.9009
+3  Fold 1  Fold 5        0.7399
+4  Fold 2  Fold 3        0.7843
+5  Fold 2  Fold 4        0.7921
+6  Fold 2  Fold 5        0.7986
+7  Fold 3  Fold 4        0.7739
+8  Fold 3  Fold 5        0.7752
+9  Fold 4  Fold 5        0.7479
+
+Mean Spearman rho: 0.7992
+Minimum Spearman rho: 0.7399
+
+Feature stability across folds:
+                               Feature  Folds in Top 5
+0                             num__age               5
+1                             num__bmi               5
+2               num__avg_glucose_level               5
+3               cat__work_type_Private               5
+4  cat__smoking_status_formerly smoked               2
+5                cat__ever_married_Yes               1
+6                    num__hypertension               1
+7         cat__work_type_Self-employed               1
+
+
+===== CELL 66 OK =====
+Number of false negatives: 6
+
+False negative profiles (numerical features):
+        age  hypertension  ...  Predicted Probability  Rank within FN
+7248   71.0             0  ...                 0.3194             5.0
+12358  71.0             0  ...                 0.3194             5.0
+7309   73.0             0  ...                 0.3999             2.0
+17529  73.0             0  ...                 0.3999             2.0
+12419  73.0             0  ...                 0.3999             2.0
+17468  71.0             0  ...                 0.3194             5.0
+
+[6 rows x 7 columns]
+
+Highest-risk false negative (test row 1007):
+Predicted probability: 0.39986465177371555
+Base value: 0.033664430460191075
+
+Features pushing the prediction DOWN (most negative first):
+                        Feature  SHAP Contribution
+12       cat__work_type_Private           -0.02323
+6              cat__gender_Male           -0.01199
+5            cat__gender_Female           -0.01153
+10      cat__work_type_Govt_job           -0.00785
+7             cat__gender_Other            0.00000
+11  cat__work_type_Never_worked            0.00000
+16    cat__Residence_type_Urban            0.00030
+15    cat__Residence_type_Rural            0.00154
+
+Features pushing the prediction UP:
+                                Feature  SHAP Contribution
+8                  cat__ever_married_No            0.00628
+18  cat__smoking_status_formerly smoked            0.00655
+13         cat__work_type_Self-employed            0.01182
+19     cat__smoking_status_never smoked            0.01255
+4                              num__bmi            0.04741
+2                    num__heart_disease            0.05909
+3                num__avg_glucose_level            0.09241
+0                              num__age            0.16800
+
+Features the model relies on most differently for missed cases:
+                         Feature  ...  Difference
+2             num__heart_disease  ...     0.00954
+11   cat__work_type_Never_worked  ...     0.00000
+7              cat__gender_Other  ...     0.00000
+13  cat__work_type_Self-employed  ...    -0.00120
+14       cat__work_type_children  ...    -0.00229
+12        cat__work_type_Private  ...    -0.00838
+10       cat__work_type_Govt_job  ...    -0.01631
+6               cat__gender_Male  ...    -0.01693
+5             cat__gender_Female  ...    -0.01962
+17   cat__smoking_status_Unknown  ...    -0.02190
+
+[10 rows x 4 columns]
+
+
+===== CELL 67 OK =====
+Worked test cases (selected threshold = 0.69 )
+Case                                   True Positive  ...                     True Negative
+Age                                             70.0  ...                              53.0
+Hypertension                                       1  ...                                 1
+Heart Disease                                      0  ...                                 0
+Glucose                                       242.52  ...                            151.56
+BMI                                             45.5  ...                              28.5
+Actual                                             1  ...                                 0
+Probability                                    0.992  ...                            0.1738
+Decision @0.50                                     1  ...                                 0
+Decision @selected                                 1  ...                                 0
+Top Feature 1                     num__age (+0.2455)  ...       num__hypertension (+0.0644)
+Top Feature 2       num__avg_glucose_level (+0.1813)  ...  num__avg_glucose_level (-0.0478)
+Top Feature 3            num__hypertension (+0.1190)  ...                num__bmi (+0.0334)
+
+[12 rows x 3 columns]
+
+
+===== CELL 68 OK =====
+Bootstrap confidence intervals (1000 resamples of the test set)
+                 Model     Metric  ...  Upper 95%  Bootstrap SD
+0  Logistic Regression     Recall  ...     0.8484        0.0278
+1  Logistic Regression  Precision  ...     0.1517        0.0098
+2  Logistic Regression         F1  ...     0.2535        0.0144
+3        Random Forest     Recall  ...     0.9900        0.0115
+4        Random Forest  Precision  ...     1.0000        0.0084
+5        Random Forest         F1  ...     0.9906        0.0075
+
+[6 rows x 6 columns]
+
+McNemar comparison of error patterns
+   Both correct  ...  McNemar exact p-value
+0          3396  ...                    0.0
+
+[1 rows x 6 columns]
+
+The difference in error patterns is significant at the 5% level.
+
+
+===== CELL 69 OK =====
+Evidence written to: /workspace/evidence
+
+Tables:
+   01_dataset_summary.csv
+   02_test_set_metrics.csv
+   03_cross_validation.csv
+   04_confusion_matrices.csv
+   05_subgroup_performance.csv
+   06_threshold_oof.csv
+   07_threshold_test_comparison.csv
+   08_shap_importance.csv
+   09_shap_lr_vs_rf.csv
+   10_calibration.csv
+   10b_calibration_summary.csv
+   11_permutation_importance.csv
+   12_shap_fold_stability.csv
+   13_shap_top5_by_fold.csv
+   14_bootstrap_ci.csv
+   15_mcnemar.csv
+   16_worked_cases.csv
+
+Figures:
+   fig01_class_distribution.png
+   fig02_false_negative_rate.png
+   fig03_cv_recall.png
+   fig04_calibration.png
+   fig05_permutation_importance.png
+   fig06_shap_stability.png
+   fig07_threshold_curve.png
+   fig08_individual_waterfall.png
+
+Manifest written: /workspace/evidence/run_manifest.json
+
+
+===== CELL 70 OK =====
+Best model saved as: /workspace/stroke_streamlit/best_stroke_model.pkl
+Configuration saved: /workspace/stroke_streamlit/app_config.json
+
+Files saved for Streamlit:
+app_config.json
+best_stroke_model.pkl
+
+
+===== CELL 71 OK =====
+Archive created: /workspace/stroke_streamlit_files.zip
+Contents: ['app_config.json', 'best_stroke_model.pkl']
+
+
+
+SUMMARY: 72 cells ran, 0 failed  (247s)

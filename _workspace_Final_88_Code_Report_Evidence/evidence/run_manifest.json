@@ -1,0 +1,58 @@
+{
+    "dataset_rows": 22420,
+    "dataset_columns": 13,
+    "predictors": [
+        "gender",
+        "age",
+        "hypertension",
+        "heart_disease",
+        "ever_married",
+        "work_type",
+        "Residence_type",
+        "avg_glucose_level",
+        "bmi",
+        "smoking_status"
+    ],
+    "n_predictors": 10,
+    "train_rows": 17936,
+    "test_rows": 4484,
+    "test_positives": 199,
+    "cv_folds": "5 splits x 3 repeats = 15 fits",
+    "selected_model": "Random Forest",
+    "selected_threshold": 0.6899999999999997,
+    "default_threshold": 0.5,
+    "random_state": 42,
+    "calibration": {
+        "brier_score": 0.003087519254223217,
+        "brier_reference": 0.042410431857626794,
+        "brier_skill_score": 0.927199061198242,
+        "mean_predicted_risk": 0.06432463593724752,
+        "observed_prevalence": 0.044380017841213204
+    },
+    "test_metrics": {
+        "Stratified Baseline": {
+            "Accuracy": 0.9128010704727921,
+            "Precision": 0.029411764705882353,
+            "Recall": 0.03015075376884422,
+            "F1-Score": 0.02977667493796526,
+            "ROC-AUC": 0.49197152624264845,
+            "PR-AUC": 0.04392871372658011
+        },
+        "Logistic Regression": {
+            "Accuracy": 0.7586975914362176,
+            "Precision": 0.1317764804003336,
+            "Recall": 0.7939698492462312,
+            "F1-Score": 0.22603719599427755,
+            "ROC-AUC": 0.8498525298605044,
+            "PR-AUC": 0.1683533409622665
+        },
+        "Random Forest": {
+            "Accuracy": 0.997992863514719,
+            "Precision": 0.9846938775510204,
+            "Recall": 0.9698492462311558,
+            "F1-Score": 0.9772151898734177,
+            "ROC-AUC": 0.9999472273854688,
+            "PR-AUC": 0.9988999165668404
+        }
+    }
+}
