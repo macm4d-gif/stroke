@@ -1,0 +1,61 @@
+{
+    "model_name": "Random Forest",
+    "selected_threshold": 0.6899999999999997,
+    "default_threshold": 0.5,
+    "target_column": "stroke",
+    "numerical_features": [
+        "age",
+        "hypertension",
+        "heart_disease",
+        "avg_glucose_level",
+        "bmi"
+    ],
+    "categorical_features": [
+        "gender",
+        "ever_married",
+        "work_type",
+        "Residence_type",
+        "smoking_status"
+    ],
+    "feature_columns": [
+        "gender",
+        "age",
+        "hypertension",
+        "heart_disease",
+        "ever_married",
+        "work_type",
+        "Residence_type",
+        "avg_glucose_level",
+        "bmi",
+        "smoking_status"
+    ],
+    "categorical_options": {
+        "gender": [
+            "Female",
+            "Male",
+            "Other"
+        ],
+        "ever_married": [
+            "No",
+            "Yes"
+        ],
+        "work_type": [
+            "Govt_job",
+            "Never_worked",
+            "Private",
+            "Self-employed",
+            "children"
+        ],
+        "Residence_type": [
+            "Rural",
+            "Urban"
+        ],
+        "smoking_status": [
+            "Unknown",
+            "formerly smoked",
+            "never smoked",
+            "smokes"
+        ]
+    },
+    "sklearn_version": "1.6.1"
+}
